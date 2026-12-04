@@ -8,6 +8,20 @@ pipeline {
 
     stages {
 
+stage('Check Jenkins Environment') {
+    steps {
+        echo 'Checking Jenkins tool access...'
+        bat 'whoami'
+        bat 'where node'
+        bat 'node -v'
+        bat 'npm -v'
+        bat 'git --version'
+        bat 'docker --version'
+        bat 'docker info --format "{{.ServerVersion}}"'
+    }
+}
+
+
         stage('Install Dependencies') {
             steps {
                 echo 'Installing project dependencies...'
