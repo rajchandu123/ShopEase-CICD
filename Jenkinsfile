@@ -8,19 +8,18 @@ pipeline {
 
     stages {
 
-stage('Check Jenkins Environment') {
-    steps {
-        echo 'Checking Jenkins tool access...'
-        bat 'whoami'
-        bat 'where node'
-        bat 'node -v'
-        bat 'npm -v'
-        bat 'git --version'
-        bat 'docker --version'
-        bat 'docker info --format "{{.ServerVersion}}"'
-    }
-}
-
+        stage('Check Jenkins Environment') {
+            steps {
+                echo 'Checking Jenkins tool access...'
+                bat 'whoami'
+                bat 'where node'
+                bat 'node -v'
+                bat 'npm -v'
+                bat 'git --version'
+                bat 'docker --version'
+                bat 'docker info --format "{{.ServerVersion}}"'
+            }
+        }
 
         stage('Install Dependencies') {
             steps {
@@ -35,6 +34,7 @@ stage('Check Jenkins Environment') {
                 bat 'npm test'
             }
         }
+
         stage('Login to Docker Hub') {
             steps {
                 withCredentials([usernamePassword(
@@ -46,6 +46,7 @@ stage('Check Jenkins Environment') {
                 }
             }
         }
+
         stage('Build Docker Image') {
             steps {
                 echo 'Building ShopEase Docker image...'
@@ -53,13 +54,12 @@ stage('Check Jenkins Environment') {
             }
         }
 
-        
-
         stage('Push to Docker Hub') {
             steps {
                 bat 'docker push %DOCKER_IMAGE%:%BUILD_NUMBER%'
                 bat 'docker push %DOCKER_IMAGE%:latest'
             }
+        }
 
         stage('Deploy ShopEase') {
             steps {
@@ -68,16 +68,17 @@ stage('Check Jenkins Environment') {
                 bat '''
                     docker pull %DOCKER_IMAGE%:latest
 
-                    docker stop shopease-container || exit /b 0
-                    docker rm shopease-container || exit /b 0
+                    docker stop shopease-container
+                    if errorlevel 1 echo No existing container to stop
+
+                    docker rm shopease-container
+                    if errorlevel 1 echo No existing container to remove
 
                     docker run -d --name shopease-container -p 3000:3000 --restart unless-stopped %DOCKER_IMAGE%:latest
                 '''
 
                 echo 'ShopEase deployment completed!'
             }
-        }
-
         }
     }
 
