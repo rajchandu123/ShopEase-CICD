@@ -60,6 +60,24 @@ stage('Check Jenkins Environment') {
                 bat 'docker push %DOCKER_IMAGE%:%BUILD_NUMBER%'
                 bat 'docker push %DOCKER_IMAGE%:latest'
             }
+
+        stage('Deploy ShopEase') {
+            steps {
+                echo 'Deploying ShopEase application...'
+
+                bat '''
+                    docker pull %DOCKER_IMAGE%:latest
+
+                    docker stop shopease-container || exit /b 0
+                    docker rm shopease-container || exit /b 0
+
+                    docker run -d --name shopease-container -p 3000:3000 --restart unless-stopped %DOCKER_IMAGE%:latest
+                '''
+
+                echo 'ShopEase deployment completed!'
+            }
+        }
+
         }
     }
 
