@@ -35,14 +35,6 @@ stage('Check Jenkins Environment') {
                 bat 'npm test'
             }
         }
-
-        stage('Build Docker Image') {
-            steps {
-                echo 'Building ShopEase Docker image...'
-                bat 'docker build -t %DOCKER_IMAGE%:%BUILD_NUMBER% -t %DOCKER_IMAGE%:latest .'
-            }
-        }
-
         stage('Login to Docker Hub') {
             steps {
                 withCredentials([usernamePassword(
@@ -54,6 +46,14 @@ stage('Check Jenkins Environment') {
                 }
             }
         }
+        stage('Build Docker Image') {
+            steps {
+                echo 'Building ShopEase Docker image...'
+                bat 'docker build -t %DOCKER_IMAGE%:%BUILD_NUMBER% -t %DOCKER_IMAGE%:latest .'
+            }
+        }
+
+        
 
         stage('Push to Docker Hub') {
             steps {
