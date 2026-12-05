@@ -61,24 +61,23 @@ pipeline {
             }
         }
 
-        stage('Deploy to AWS EC2') {
-            steps {
-                echo 'Connecting to AWS EC2...'
-
-                withCredentials([sshUserPrivateKey(
-                    credentialsId: 'shopease-ec2-ssh',
-                    keyFileVariable: 'SSH_KEY',
-                    usernameVariable: 'SSH_USER'
-                )]) {
-
-                    bat '''
-                        ssh -i "%SSH_KEY%" -o StrictHostKeyChecking=accept-new -o BatchMode=yes %SSH_USER%@%EC2_HOST% "docker pull chandankum123/shopease:latest && (docker stop shopease-container || true) && (docker rm shopease-container || true) && docker run -d --name shopease-container --restart unless-stopped -p 3000:3000 chandankum123/shopease:latest && sleep 5 && docker exec shopease-container node -e \\"fetch('http://127.0.0.1:3000/health').then(r => {if (!r.ok) process.exit(1)}).catch(() => process.exit(1))\\""
-                    '''
-                }
-
-                echo 'AWS EC2 deployment and health check completed!'
-            }
+        
+stage('Deploy to AWS EC2') {
+    steps {
+        echo 'Connecting to AWS EC2...'
+        withCredentials([sshUserPrivateKey(
+            credentialsId: 'shopease-ec2-ssh',
+            keyFileVariable: 'SSH_KEY',
+            usernameVariable: 'SSH_USER'
+        )]) {
+            bat '''
+                ssh -i "%SSH_KEY%" -o StrictHostKeyChecking=accept-new -o BatchMode=yes %SSH_USER%@%EC2_HOST% "docker pull chandankum123/shopease:latest && (docker stop shopease-container || true) && (docker rm shopease-container || true) && docker run -d --name shopease-container --restart unless-stopped -p 3000:3000 chandankum123/shopease:latest && sleep 5 && curl -fsS http://127.0.0.1:3000/health"
+            '''
         }
+        echo 'AWS EC2 deployment and health check completed!'
+    }
+}
+
     }
 
     post {
