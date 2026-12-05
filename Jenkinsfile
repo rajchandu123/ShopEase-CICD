@@ -84,10 +84,13 @@ pipeline {
                     keyFileVariable: 'SSH_KEY',
                     usernameVariable: 'SSH_USER'
                 )]) {
-
                     bat '''
+                        icacls "%SSH_KEY%" /inheritance:r
+                        icacls "%SSH_KEY%" /grant:r "SYSTEM:R"
+
                         ssh -i "%SSH_KEY%" -o StrictHostKeyChecking=accept-new -o BatchMode=yes %SSH_USER%@%EC2_HOST% "docker pull chandankum123/shopease:latest && (docker stop shopease-container || true) && (docker rm shopease-container || true) && docker run -d --name shopease-container --restart unless-stopped -p 3000:3000 chandankum123/shopease:latest && sleep 5 && docker exec shopease-container wget -qO- http://127.0.0.1:3000/health"
                     '''
+
                 }
 
                 echo 'ShopEase successfully deployed to AWS EC2!'
