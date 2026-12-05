@@ -81,6 +81,13 @@ pipeline {
                         icacls "%SSH_KEY%" /inheritance:r
                         icacls "%SSH_KEY%" /grant:r "SYSTEM:F"
 
+                        echo Checking Jenkins public IP...
+                        powershell -NoProfile -Command "Write-Host 'Jenkins public IP:'; Invoke-RestMethod https://api.ipify.org"
+
+                        echo Checking Jenkins connection to EC2 port 22...
+                        powershell -NoProfile -Command "Test-NetConnection 43.204.141.217 -Port 22"
+
+                        echo Attempting SSH connection...
                         ssh -i "%SSH_KEY%" -o StrictHostKeyChecking=accept-new -o BatchMode=yes %SSH_USER%@%EC2_HOST% "echo SSH_CONNECTION_SUCCESS"
                     '''
                 }
