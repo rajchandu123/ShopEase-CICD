@@ -4,6 +4,7 @@ pipeline {
 
     environment {
         DOCKER_IMAGE = 'chandankum123/shopease'
+        EC2_HOST = '43.204.141.217'
     }
 
     stages {
@@ -12,25 +13,23 @@ pipeline {
             steps {
                 echo 'Checking Jenkins tool access...'
                 bat 'whoami'
-                bat 'where node'
                 bat 'node -v'
                 bat 'npm -v'
                 bat 'git --version'
                 bat 'docker --version'
-                bat 'docker info --format "{{.ServerVersion}}"'
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                echo 'Installing project dependencies...'
+                echo 'Installing dependencies...'
                 bat 'npm ci'
             }
         }
 
         stage('Run Automated Tests') {
             steps {
-                echo 'Running Jest tests...'
+                echo 'Running automated tests...'
                 bat 'npm test'
             }
         }
@@ -49,35 +48,35 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                echo 'Building ShopEase Docker image...'
+                echo 'Building Docker image...'
                 bat 'docker build -t %DOCKER_IMAGE%:%BUILD_NUMBER% -t %DOCKER_IMAGE%:latest .'
             }
         }
 
         stage('Push to Docker Hub') {
             steps {
+                echo 'Pushing images to Docker Hub...'
                 bat 'docker push %DOCKER_IMAGE%:%BUILD_NUMBER%'
                 bat 'docker push %DOCKER_IMAGE%:latest'
             }
         }
 
-        stage('Deploy ShopEase') {
+        stage('Deploy to AWS EC2') {
             steps {
-                echo 'Deploying ShopEase application...'
+                echo 'Connecting to AWS EC2...'
 
-                bat '''
-                    docker pull %DOCKER_IMAGE%:latest
+                withCredentials([sshUserPrivateKey(
+                    credentialsId: 'shopease-ec2-ssh',
+                    keyFileVariable: 'SSH_KEY',
+                    usernameVariable: 'SSH_USER'
+                )]) {
 
-                    docker stop shopease-container
-                    if errorlevel 1 echo No existing container to stop
+                    bat '''
+                        ssh -i "%SSH_KEY%" -o StrictHostKeyChecking=accept-new -o BatchMode=yes %SSH_USER%@%EC2_HOST% "docker pull chandankum123/shopease:latest && (docker stop shopease-container || true) && (docker rm shopease-container || true) && docker run -d --name shopease-container --restart unless-stopped -p 3000:3000 chandankum123/shopease:latest && sleep 5 && docker exec shopease-container node -e \\"fetch('http://127.0.0.1:3000/health').then(r => {if (!r.ok) process.exit(1)}).catch(() => process.exit(1))\\""
+                    '''
+                }
 
-                    docker rm shopease-container
-                    if errorlevel 1 echo No existing container to remove
-
-                    docker run -d --name shopease-container -p 3000:3000 --restart unless-stopped %DOCKER_IMAGE%:latest
-                '''
-
-                echo 'ShopEase deployment completed!'
+                echo 'AWS EC2 deployment and health check completed!'
             }
         }
     }
@@ -86,8 +85,9 @@ pipeline {
         success {
             echo 'ShopEase CI/CD pipeline completed successfully!'
         }
+
         failure {
-            echo 'ShopEase pipeline failed. Check the console output.'
+            echo 'ShopEase pipeline failed. Check Console Output.'
         }
     }
 }
