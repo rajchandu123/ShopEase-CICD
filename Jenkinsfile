@@ -9,7 +9,6 @@ pipeline {
 
     stages {
 
-        // Stage 1: Check Jenkins Environment
         stage('Check Jenkins Environment') {
             steps {
                 echo 'Checking Jenkins tool access...'
@@ -22,7 +21,6 @@ pipeline {
             }
         }
 
-        // Stage 2: Install Dependencies
         stage('Install Dependencies') {
             steps {
                 echo 'Installing project dependencies...'
@@ -31,7 +29,6 @@ pipeline {
             }
         }
 
-        // Stage 3: Run Automated Tests
         stage('Run Automated Tests') {
             steps {
                 echo 'Running automated tests...'
@@ -40,7 +37,6 @@ pipeline {
             }
         }
 
-        // Stage 4: Login to Docker Hub
         stage('Login to Docker Hub') {
             steps {
                 echo 'Logging in to Docker Hub...'
@@ -55,7 +51,6 @@ pipeline {
             }
         }
 
-        // Stage 5: Build Docker Image
         stage('Build Docker Image') {
             steps {
                 echo 'Building ShopEase Docker image...'
@@ -64,7 +59,6 @@ pipeline {
             }
         }
 
-        // Stage 6: Push Docker Image
         stage('Push to Docker Hub') {
             steps {
                 echo 'Pushing Docker images to Docker Hub...'
@@ -74,10 +68,9 @@ pipeline {
             }
         }
 
-        // Stage 7: Deploy to AWS EC2
-        stage('Deploy to AWS EC2') {
+        stage('Test AWS EC2 SSH Connection') {
             steps {
-                echo 'Connecting to AWS EC2...'
+                echo 'Testing SSH connection to AWS EC2...'
 
                 withCredentials([sshUserPrivateKey(
                     credentialsId: 'shopease-ec2-ssh',
@@ -86,25 +79,22 @@ pipeline {
                 )]) {
                     bat '''
                         icacls "%SSH_KEY%" /inheritance:r
-                        icacls "%SSH_KEY%" /grant:r "SYSTEM:R"
+                        icacls "%SSH_KEY%" /grant:r "SYSTEM:F"
 
-                        ssh -i "%SSH_KEY%" -o StrictHostKeyChecking=accept-new -o BatchMode=yes %SSH_USER%@%EC2_HOST% "docker pull chandankum123/shopease:latest && (docker stop shopease-container || true) && (docker rm shopease-container || true) && docker run -d --name shopease-container --restart unless-stopped -p 3000:3000 chandankum123/shopease:latest && sleep 5 && docker exec shopease-container wget -qO- http://127.0.0.1:3000/health"
+                        ssh -i "%SSH_KEY%" -o StrictHostKeyChecking=accept-new -o BatchMode=yes %SSH_USER%@%EC2_HOST% "echo SSH_CONNECTION_SUCCESS"
                     '''
-
                 }
 
-                echo 'ShopEase successfully deployed to AWS EC2!'
-                echo 'Health check completed!'
+                echo 'AWS EC2 SSH connection verified!'
             }
         }
     }
 
-    // Post-build actions
     post {
         success {
             echo '======================================'
             echo 'ShopEase CI/CD Pipeline SUCCESSFUL!'
-            echo 'Application deployed to AWS EC2.'
+            echo 'AWS EC2 SSH connection verified.'
             echo '======================================'
         }
 
