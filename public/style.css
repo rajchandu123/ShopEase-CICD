@@ -196,3 +196,110 @@ footer {
         font-size: 65px;
     }
 }
+
+
+/* ===== Jenkins CI/CD Deployment Section ===== */
+
+.deployment-section {
+    padding: 80px 8%;
+    text-align: center;
+    background: #f4f7fb;
+}
+
+.deployment-section h2 {
+    font-size: 32px;
+    margin: 12px 0;
+    color: #172554;
+}
+
+.deployment-card {
+    max-width: 950px;
+    margin: 35px auto 0;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.deployment-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 16px;
+    border-radius: 30px;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+}
+
+.deployment-card h3 {
+    margin: 25px 0;
+    color: #172554;
+    font-size: 22px;
+}
+
+.pipeline-steps {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.pipeline-step {
+    min-width: 110px;
+    padding: 18px 12px;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+}
+
+.pipeline-step span {
+    font-size: 32px;
+}
+
+.pipeline-step p {
+    margin: 8px 0 0;
+    font-weight: bold;
+    color: #1e3a8a;
+}
+
+.pipeline-arrow {
+    font-size: 25px;
+    color: #64748b;
+    font-weight: bold;
+}
+
+.deployment-message {
+    margin-top: 25px;
+    color: #475569;
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    .deployment-section {
+        padding: 55px 5%;
+    }
+
+    .deployment-card {
+        padding: 22px 15px;
+    }
+
+    .pipeline-steps {
+        gap: 10px;
+    }
+
+    .pipeline-step {
+        min-width: 95px;
+    }
+}
+

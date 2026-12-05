@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,6 +15,7 @@
         <nav>
             <a href="#home">Home</a>
             <a href="#products">Products</a>
+            <a href="#deployment">Deployment</a>
             <a href="#about">About</a>
         </nav>
 
@@ -44,6 +45,52 @@
             <div class="product-grid" id="product-list"></div>
         </section>
 
+        <!-- NEW: Jenkins CI/CD deployment section -->
+        <section class="deployment-section" id="deployment">
+            <p class="tagline">OUR TECHNOLOGY</p>
+            <h2>Powered by CI/CD Automation</h2>
+            <p class="section-description">
+                ShopEase uses Jenkins to automate application testing,
+                Docker image building, and deployment.
+            </p>
+
+            <div class="deployment-card">
+                <div class="deployment-status">
+                    <span class="status-dot"></span>
+                    <span>APPLICATION RUNNING</span>
+                </div>
+
+                <h3>Continuous Integration & Continuous Deployment</h3>
+
+                <div class="pipeline-steps">
+                    <div class="pipeline-step">
+                        <span>📦</span>
+                        <p>GitHub</p>
+                    </div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-step">
+                        <span>⚙️</span>
+                        <p>Jenkins</p>
+                    </div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-step">
+                        <span>🐳</span>
+                        <p>Docker</p>
+                    </div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-step">
+                        <span>☁️</span>
+                        <p>AWS EC2</p>
+                    </div>
+                </div>
+
+                <p class="deployment-message">
+                    Every successful pipeline can deliver the latest
+                    version of ShopEase automatically.
+                </p>
+            </div>
+        </section>
+
         <section class="about" id="about">
             <h2>About ShopEase</h2>
             <p>
@@ -62,3 +109,4 @@
     <script src="script.js"></script>
 </body>
 </html>
+```
