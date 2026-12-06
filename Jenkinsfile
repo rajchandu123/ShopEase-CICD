@@ -36,6 +36,12 @@ pipeline {
                 bat 'npm test'
             }
         }
+        stage('Check Docker Hub Connection') {
+            steps {
+                echo 'Testing Docker Hub connectivity...'
+                bat 'docker pull hello-world'
+            }
+        }
 
         stage('Login to Docker Hub') {
             steps {
