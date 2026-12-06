@@ -68,9 +68,9 @@ pipeline {
             }
         }
 
-        stage('Test AWS EC2 SSH Connection') {
+        stage('Deploy to AWS EC2') {
             steps {
-                echo 'Testing SSH connection to AWS EC2...'
+                echo 'Deploying latest ShopEase image to AWS EC2...'
 
                 withCredentials([sshUserPrivateKey(
                     credentialsId: 'shopease-ec2-ssh',
@@ -81,18 +81,13 @@ pipeline {
                         icacls "%SSH_KEY%" /inheritance:r
                         icacls "%SSH_KEY%" /grant:r "SYSTEM:F"
 
-                        echo Checking Jenkins public IP...
-                        powershell -NoProfile -Command "Write-Host 'Jenkins public IP:'; Invoke-RestMethod https://api.ipify.org"
+                        echo Connecting to AWS EC2...
 
-                        echo Checking Jenkins connection to EC2 port 22...
-                        powershell -NoProfile -Command "Test-NetConnection 43.204.141.217 -Port 22"
-
-                        echo Attempting SSH connection...
-                        ssh -i "%SSH_KEY%" -o StrictHostKeyChecking=accept-new -o BatchMode=yes %SSH_USER%@%EC2_HOST% "echo SSH_CONNECTION_SUCCESS"
+                        ssh -i "%SSH_KEY%" -o StrictHostKeyChecking=accept-new -o BatchMode=yes %SSH_USER%@%EC2_HOST% "docker pull %DOCKER_IMAGE%:latest && (docker rm -f shopease-container >/dev/null 2>&1 || true) && docker run -d --name shopease-container --restart unless-stopped -p 3000:3000 %DOCKER_IMAGE%:latest && sleep 5 && curl -fsS http://localhost:3000/health"
                     '''
                 }
 
-                echo 'AWS EC2 SSH connection verified!'
+                echo 'ShopEase successfully deployed to AWS EC2!'
             }
         }
     }
@@ -101,7 +96,8 @@ pipeline {
         success {
             echo '======================================'
             echo 'ShopEase CI/CD Pipeline SUCCESSFUL!'
-            echo 'AWS EC2 SSH connection verified.'
+            echo 'Application deployed to AWS EC2.'
+            echo 'Website: http://43.204.141.217:3000'
             echo '======================================'
         }
 
