@@ -3,63 +3,148 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ShopEase - Online Shopping with your OWN way</title>
+    <meta name="description" content="ShopEase - Discover quality products at amazing prices.">
+    <title>ShopEase - Smart Shopping, Made Easy</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <!-- Navigation -->
     <header class="navbar">
-        <a href="#" class="logo">Shop<span>Ease</span></a>
+        <a href="#home" class="logo">Shop<span>Ease.</span></a>
 
-        <nav>
+        <nav class="nav-links">
             <a href="#home">Home</a>
-            <a href="#products">Products</a>
-            <a href="#deployment">Deployment</a>
+            <a href="#products">Shop</a>
+            <a href="#deployment">Technology</a>
             <a href="#about">About</a>
         </nav>
 
-        <button class="cart-button" onclick="showCart()">
-            🛒 Cart <span id="cart-count">0</span>
-        </button>
+        <div class="nav-actions">
+            <button class="wishlist-button" id="wishlist-toggle">
+                ♡ Wishlist <span id="wishlist-count">0</span>
+            </button>
+
+            <button class="cart-button" id="cart-toggle">
+                🛒 Cart <span id="cart-count">0</span>
+            </button>
+        </div>
     </header>
 
     <main>
+
+        <!-- Hero -->
         <section class="hero" id="home">
             <div class="hero-content">
-                <p class="tagline">YOUR ONE-STOP SHOPPING DESTINATION</p>
-                <h1>Discover Your<br>Next Favourite Thing.</h1>
-                <p>Great products. Amazing prices. Delivered to your door.</p>
-                <a href="#products" class="shop-button">Shop Now →</a>
+                <span class="hero-label">THE SHOP EASE COLLECTION</span>
+
+                <h1>Shopping made<br>
+                    <span>beautifully simple.</span>
+                </h1>
+
+                <p>
+                    Discover products you'll love.
+                    Quality picks, great prices and a better shopping experience.
+                </p>
+
+                <a href="#products" class="shop-button">
+                    Explore Collection →
+                </a>
+
+                <div class="hero-trust">
+                    <span>✓ Quality Products</span>
+                    <span>✓ Easy Shopping</span>
+                </div>
             </div>
-            <div class="hero-icon">🛍️</div>
+
+            <div class="hero-visual">
+                <div class="hero-circle"></div>
+                <div class="hero-emoji">🛍️</div>
+                <div class="hero-floating-card">
+                    <span>✨</span>
+                    <div>
+                        <strong>Find your favourites</strong>
+                        <small>All in one place</small>
+                    </div>
+                </div>
+            </div>
         </section>
 
+        <!-- Benefits -->
+        <section class="benefits">
+            <div>🚚 <strong>Convenient Shopping</strong></div>
+            <div>⭐ <strong>Handpicked Products</strong></div>
+            <div>🔒 <strong>Simple Experience</strong></div>
+        </section>
+
+        <!-- Products -->
         <section class="products-section" id="products">
-            <p class="tagline">OUR COLLECTION</p>
-            <h2>Featured Products</h2>
-            <p class="section-description">
-                Explore our handpicked collection of products.
-            </p>
+            <div class="section-heading">
+                <div>
+                    <span class="tagline">DISCOVER SOMETHING NEW</span>
+                    <h2>Explore our collection</h2>
+                    <p>Find the right products for your everyday needs.</p>
+                </div>
+            </div>
+
+            <!-- Search -->
+            <div class="shop-toolbar">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="product-search"
+                        placeholder="Search products..."
+                        aria-label="Search products"
+                    >
+                </div>
+
+                <button id="show-all-products" class="filter-reset">
+                    All Products
+                </button>
+            </div>
+
+            <!-- Categories -->
+            <div class="category-list" id="category-list">
+                <button class="category-button active" data-category="All">
+                    All Products
+                </button>
+                <button class="category-button" data-category="Electronics">
+                    Electronics
+                </button>
+                <button class="category-button" data-category="Fashion">
+                    Fashion
+                </button>
+                <button class="category-button" data-category="Accessories">
+                    Accessories
+                </button>
+            </div>
 
             <div class="product-grid" id="product-list"></div>
+
+            <div id="empty-products" class="empty-state" hidden>
+                <span>🔍</span>
+                <h3>No products found</h3>
+                <p>Try another search or category.</p>
+            </div>
         </section>
 
-        <!-- NEW: Jenkins CI/CD deployment section -->
+        <!-- Deployment -->
         <section class="deployment-section" id="deployment">
-            <p class="tagline">OUR TECHNOLOGY</p>
-            <h2>Powered by CI/CD Automation</h2>
+            <span class="tagline">POWERED BY AUTOMATION</span>
+            <h2>Built and deployed with CI/CD</h2>
             <p class="section-description">
-                ShopEase uses Jenkins to automate application testing,
-                Docker image building, and deployment.
+                Jenkins automates testing, Docker image creation and
+                deployment of ShopEase to AWS.
             </p>
 
             <div class="deployment-card">
                 <div class="deployment-status">
                     <span class="status-dot"></span>
-                    <span>APPLICATION RUNNING</span>
+                    APPLICATION RUNNING
                 </div>
 
-                <h3>Continuous Integration & Continuous Deployment</h3>
+                <h3>Our CI/CD workflow</h3>
 
                 <div class="pipeline-steps">
                     <div class="pipeline-step">
@@ -90,17 +175,64 @@
             </div>
         </section>
 
+        <!-- About -->
         <section class="about" id="about">
+            <span class="tagline">OUR STORY</span>
             <h2>About ShopEase</h2>
             <p>
-                ShopEase is a simple online shopping platform
-                built as an Open Source Software and DevOps project.
-                We make online shopping easy and convenient.
+                ShopEase is an online shopping demonstration project
+                built using Node.js, Express, Docker, Jenkins and AWS.
+                Our goal is to combine a simple shopping experience
+                with automated software delivery.
             </p>
         </section>
+
     </main>
 
+    <!-- Cart Panel -->
+    <div class="modal-overlay" id="cart-modal" hidden>
+        <div class="modal-panel">
+            <button class="modal-close" data-close="cart-modal"
+                aria-label="Close cart">×</button>
+
+            <h2>Your Shopping Cart</h2>
+            <div id="cart-items"></div>
+
+            <div class="cart-summary">
+                <strong>Total: <span id="cart-total">₹0</span></strong>
+                <button id="clear-cart" class="secondary-button">
+                    Clear Cart
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist Panel -->
+    <div class="modal-overlay" id="wishlist-modal" hidden>
+        <div class="modal-panel">
+            <button class="modal-close" data-close="wishlist-modal"
+                aria-label="Close wishlist">×</button>
+
+            <h2>Your Wishlist</h2>
+            <div id="wishlist-items"></div>
+        </div>
+    </div>
+
+    <!-- Product Details -->
+    <div class="modal-overlay" id="details-modal" hidden>
+        <div class="modal-panel details-panel">
+            <button class="modal-close" data-close="details-modal"
+                aria-label="Close details">×</button>
+
+            <div id="product-details"></div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <footer>
+        <a href="#home" class="footer-logo">Shop<span>Ease.</span></a>
         <p>© 2026 ShopEase. Built with Node.js and Express.</p>
         <p>Automated CI/CD Pipeline Using Jenkins</p>
     </footer>
@@ -108,4 +240,3 @@
     <script src="script.js"></script>
 </body>
 </html>
-```
